@@ -61,14 +61,15 @@ O `docker-compose.yml` já define, para o serviço `app`:
 ```yaml
 REDIS_URL: "redis://redis:6379"
 SCORE_CACHE_TTL_SECONDS: "86400"    # cache de 24 h (nos testes, uma consulta à Overpass por local)
-OVERPASS_SERVERS: "https://overpass-api.de/api/interpreter"
+OVERPASS_SERVERS: >-                 # 4 instâncias públicas, tentadas em sequência (fallback)
+  https://overpass-api.de/api/interpreter,
+  https://overpass.kumi.systems/api/interpreter,
+  https://overpass.private.coffee/api/interpreter,
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter
 ```
 
 O cache de 24 h é pensado para os testes. Para o uso normal, remova
-`SCORE_CACHE_TTL_SECONDS` (o padrão é 5 minutos). Se quiser usar mais de uma
-instância da Overpass, separe as URLs por vírgula em `OVERPASS_SERVERS`; quando a
-variável não é definida, o app usa quatro instâncias públicas em sequência
-(*fallback*).
+`SCORE_CACHE_TTL_SECONDS` (o padrão é 5 minutos). Para usar apenas uma instância (ou outras), edite a lista em `OVERPASS_SERVERS`, com as URLs separadas por vírgula; quando a variável não é definida, o app usa as mesmas quatro instâncias públicas em sequência (*fallback*).
 
 ### Sem Docker
 
