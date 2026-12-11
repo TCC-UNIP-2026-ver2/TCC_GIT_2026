@@ -1,6 +1,13 @@
 services:
   redis:
     image: redis:7-alpine
+    # Limita a memoria do cache. Ao atingir o limite, o Redis remove primeiro as
+    # chaves menos usadas recentemente (LRU); as mais antigas sem uso saem antes.
+    command: >-
+      redis-server
+      --maxmemory 64mb
+      --maxmemory-policy allkeys-lru
+      --maxmemory-samples 10
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
